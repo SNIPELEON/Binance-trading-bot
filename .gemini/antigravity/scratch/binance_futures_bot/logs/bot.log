@@ -1,0 +1,52 @@
+2026-03-27 23:48:39 | INFO     | __main__ | Starting Binance Futures Bot | testnet=True
+2026-03-27 23:48:39 | INFO     | bot.client | UMFutures client created [TESTNET]
+2026-03-27 23:48:57 | INFO     | bot.orders | Placing MARKET order | symbol=BTCUSDT side=BUY qty=1000
+2026-03-27 23:48:57 | DEBUG    | root | url: https://testnet.binancefuture.com/fapi/v1/order
+2026-03-27 23:48:57 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-03-27 23:48:58 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order?symbol=BTCUSDT&side=BUY&type=MARKET&quantity=1000&timestamp=1774635537437&signature=0db2fb8105c5070c8fb7f43bd57b172adcc0ebf2969f727e5bbac9437af1e089 HTTP/1.1" 401 46
+2026-03-27 23:48:58 | DEBUG    | root | raw response from server:{"code":-2014,"msg":"API-key format invalid."}
+2026-03-27 23:48:58 | ERROR    | bot.orders | MARKET order rejected by API | code=-2014 msg=API-key format invalid.
+2026-03-28 00:05:37 | INFO     | __main__ | Starting Binance Futures Bot | testnet=True
+2026-03-28 00:05:37 | INFO     | bot.client | UMFutures client created [TESTNET]
+2026-03-28 00:05:50 | INFO     | bot.orders | Placing MARKET order | symbol=BTCUSDT side=BUY qty=1000
+2026-03-28 00:05:50 | DEBUG    | root | url: https://testnet.binancefuture.com/fapi/v1/order
+2026-03-28 00:05:50 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-03-28 00:05:51 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order?symbol=BTCUSDT&side=BUY&type=MARKET&quantity=1000&timestamp=1774636550702&signature=9d32a972fe6ccceaff200f9ec0745fac479fb8e9058bc6b9ce16d8b72ab99340 HTTP/1.1" 400 83
+2026-03-28 00:05:51 | DEBUG    | root | raw response from server:{"code":-2027,"msg":"Exceeded the maximum allowable position at current leverage."}
+2026-03-28 00:05:51 | ERROR    | bot.orders | MARKET order rejected by API | code=-2027 msg=Exceeded the maximum allowable position at current leverage.
+2026-03-28 00:07:49 | INFO     | __main__ | === Sample Log Generator — Starting (testnet=True) ===
+2026-03-28 00:07:49 | INFO     | bot.client | UMFutures client created [TESTNET]
+2026-03-28 00:07:49 | INFO     | __main__ | --- Test 1: MARKET BUY 0.001 BTCUSDT ---
+2026-03-28 00:07:49 | INFO     | bot.orders | Placing MARKET order | symbol=BTCUSDT side=BUY qty=0.001
+2026-03-28 00:07:49 | DEBUG    | root | url: https://testnet.binancefuture.com/fapi/v1/order
+2026-03-28 00:07:49 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-03-28 00:07:49 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order?symbol=BTCUSDT&side=BUY&type=MARKET&quantity=0.001&timestamp=1774636669423&signature=f76d84399d6396f50be02aad7f458f38180ed818f2e9d6ee1ad600ea876aa251 HTTP/1.1" 400 100
+2026-03-28 00:07:49 | DEBUG    | root | raw response from server:{"code":-4164,"msg":"Order's notional must be no smaller than 100 (unless you choose reduce only)."}
+2026-03-28 00:07:49 | ERROR    | bot.orders | MARKET order rejected by API | code=-4164 msg=Order's notional must be no smaller than 100 (unless you choose reduce only).
+2026-03-28 00:07:49 | ERROR    | __main__ | MARKET BUY failed | code=-4164 msg=Order's notional must be no smaller than 100 (unless you choose reduce only).
+2026-03-28 00:07:49 | INFO     | __main__ | --- Test 2: LIMIT SELL 0.001 BTCUSDT @ 60000 (GTC) ---
+2026-03-28 00:07:49 | INFO     | bot.orders | Placing LIMIT order | symbol=BTCUSDT side=SELL qty=0.001 price=60000 tif=GTC
+2026-03-28 00:07:49 | DEBUG    | root | url: https://testnet.binancefuture.com/fapi/v1/order
+2026-03-28 00:07:50 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order?symbol=BTCUSDT&side=SELL&type=LIMIT&quantity=0.001&price=60000&timeInForce=GTC&timestamp=1774636669977&signature=e2cd9690de6339bc766b77948b5c6edda8a3e990e457ce11029d953599eab6b5 HTTP/1.1" 400 64
+2026-03-28 00:07:50 | DEBUG    | root | raw response from server:{"code":-4024,"msg":"Limit price can't be lower than 62546.30."}
+2026-03-28 00:07:50 | ERROR    | bot.orders | LIMIT order rejected by API | code=-4024 msg=Limit price can't be lower than 62546.30.
+2026-03-28 00:07:50 | ERROR    | __main__ | LIMIT SELL failed | code=-4024 msg=Limit price can't be lower than 62546.30.
+2026-03-28 00:07:50 | INFO     | __main__ | === Sample Log Generator — Done ===
+2026-03-28 00:08:20 | INFO     | __main__ | === Sample Log Generator — Starting (testnet=True) ===
+2026-03-28 00:08:20 | INFO     | bot.client | UMFutures client created [TESTNET]
+2026-03-28 00:08:20 | INFO     | __main__ | --- Test 1: MARKET BUY 0.002 BTCUSDT ---
+2026-03-28 00:08:20 | INFO     | bot.orders | Placing MARKET order | symbol=BTCUSDT side=BUY qty=0.002
+2026-03-28 00:08:20 | DEBUG    | root | url: https://testnet.binancefuture.com/fapi/v1/order
+2026-03-28 00:08:20 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-03-28 00:08:21 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order?symbol=BTCUSDT&side=BUY&type=MARKET&quantity=0.002&timestamp=1774636700807&signature=aef8ebad39821775cc728c6984aff3b857a038e9a7a57855fe04e01dfe765398 HTTP/1.1" 200 None
+2026-03-28 00:08:21 | DEBUG    | root | raw response from server:{"orderId":12999902236,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"W4FU9N7yT7ZGD6PJx4UOYw","price":"0.00","avgPrice":"0.00","origQty":"0.002","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1774636705718}
+2026-03-28 00:08:21 | INFO     | bot.orders | MARKET order accepted | orderId=12999902236 status=NEW
+2026-03-28 00:08:21 | INFO     | __main__ | MARKET order FILLED | orderId=12999902236 avgPrice=0.00 executedQty=0.000
+2026-03-28 00:08:21 | INFO     | __main__ | --- Test 2: LIMIT BUY 0.002 BTCUSDT @ 63000 (GTC) ---
+2026-03-28 00:08:21 | INFO     | bot.orders | Placing LIMIT order | symbol=BTCUSDT side=BUY qty=0.002 price=63000 tif=GTC
+2026-03-28 00:08:21 | DEBUG    | root | url: https://testnet.binancefuture.com/fapi/v1/order
+2026-03-28 00:08:21 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order?symbol=BTCUSDT&side=BUY&type=LIMIT&quantity=0.002&price=63000&timeInForce=GTC&timestamp=1774636701392&signature=c3f15d9a0b09518d62bb49cc37e2fccc1fd1722533d732195e1820e615e29a75 HTTP/1.1" 200 None
+2026-03-28 00:08:21 | DEBUG    | root | raw response from server:{"orderId":12999902238,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"fHuJTi5IR8jN7830O3we3L","price":"63000.00","avgPrice":"0.00","origQty":"0.002","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1774636705866}
+2026-03-28 00:08:21 | INFO     | bot.orders | LIMIT order accepted | orderId=12999902238 status=NEW
+2026-03-28 00:08:21 | INFO     | __main__ | LIMIT order ACCEPTED | orderId=12999902238 status=NEW price=63000.00 qty=0.002
+2026-03-28 00:08:21 | INFO     | __main__ | === Sample Log Generator — Done ===

@@ -1,0 +1,11 @@
+# Auto-generated files
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Credentials — never commit
+.env
+
+# logs/ is intentionally NOT excluded so sample logs are included in submission
